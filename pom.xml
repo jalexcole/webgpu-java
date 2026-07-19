@@ -22,6 +22,7 @@
         <module>webgpu-impl</module>
         <module>webgpu</module>
         <module>webgpu-examples</module>
+        <module>webgpu-sdl</module>
     </modules>
 
     <build>
