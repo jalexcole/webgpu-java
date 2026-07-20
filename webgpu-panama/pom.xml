@@ -90,6 +90,7 @@
                 <version>3.5.1</version>
                 <executions>
                     <execution>
+                        <id>run-jextract</id>
                         <phase>generate-sources</phase>
                         <goals>
                             <goal>exec</goal>
@@ -98,6 +99,7 @@
                 </executions>
                 <configuration>
                     <executable>jextract</executable>
+                    <async>false</async>
                     <arguments>
                         <argument>--output</argument>
                         <argument>${project.build.directory}/generated-sources/java</argument>
@@ -132,147 +134,11 @@
                         </configuration>
                     </execution>
                 </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-antrun-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>download-single-file</id>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                        <configuration>
-                            <target>
-                                <mkdir dir="${project.build.directory}/downloads/" />
-                                <get
-                                    src="https://github.com/gfx-rs/wgpu-native/releases/download/${wgpu.native.version}/wgpu-${wgpu.native}-${wgpu.native.build}.zip"
-                                    dest="${project.build.directory}/downloads/"
-                                    verbose="false"
-                                    usetimestamp="true" />
-                                <unzip
-                                    src="${project.build.directory}/downloads/wgpu-${wgpu.native}-${wgpu.native.build}.zip"
-                                    dest="${project.build.directory}/downloads-unzipped/"
-                                />
-                            </target>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>build-helper-maven-plugin</artifactId>
-                <version>3.6.0</version>
-                <executions>
-                    <execution>
-                        <id>add-resources</id>
-                        <phase>process-sources</phase>
-                        <goals>
-                            <goal>add-resource</goal>
-                        </goals>
-                        <configuration>
-                            <resources>
-                                <resource>
-                                    <directory>${project.build.directory}/downloads-unzipped/lib</directory>
-                                    <targetPath>resources/natives</targetPath>
-                                    <excludes>
-                                        <exclude>*.a</exclude>
-                                    </excludes>
-                                </resource>
-                            </resources>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>
-            <!-- <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-antrun-plugin</artifactId>
-                <executions>
-                    <execution>
-                        <id>download-files</id>
-                        <phase>validate</phase>
-                        <goals>
-                            <goal>run</goal>
-                        </goals>
-                        <configuration>
-                            <target>
-                                <parallel>
-                                    <mkdir dir="${project.build.directory}/downloads/" />
-                                    <get
-            src="https://github.com/gfx-rs/wgpu-native/releases/download/${wgpu.native.version}/wgpu-linux-aarch64-${wgpu.native.build}.zip"
-                                        dest="${project.build.directory}/downloads/"
-                                        verbose="false"
-                                        usetimestamp="true" />
-                                    <get
-            src="https://github.com/gfx-rs/wgpu-native/releases/download/${wgpu.native.version}/wgpu-linux-x86_64-${wgpu.native.build}.zip"
-                                        dest="${project.build.directory}/downloads/"
-                                        verbose="false"
-                                        usetimestamp="true" />
-                                    <get
-            src="https://github.com/gfx-rs/wgpu-native/releases/download/${wgpu.native.version}/wgpu-macos-aarch64-${wgpu.native.build}.zip"
-                                        dest="${project.build.directory}/downloads/"
-                                        verbose="false"
-                                        usetimestamp="true" />
-                                    <get
-            src="https://github.com/gfx-rs/wgpu-native/releases/download/${wgpu.native.version}/wgpu-macos-x86_64-${wgpu.native.build}.zip"
-                                        dest="${project.build.directory}/downloads/"
-                                        verbose="false"
-                                        usetimestamp="true" />
-                                    <get
-            src="https://github.com/gfx-rs/wgpu-native/releases/download/${wgpu.native.version}/wgpu-windows-aarch64-msvc-${wgpu.native.build}.zip"
-                                        dest="${project.build.directory}/downloads/"
-                                        verbose="false"
-                                        usetimestamp="true" />
-                                    <get
-            src="https://github.com/gfx-rs/wgpu-native/releases/download/${wgpu.native.version}/wgpu-windows-x86_64-msvc-${wgpu.native.build}.zip"
-                                        dest="${project.build.directory}/downloads/"
-                                        verbose="false"
-                                        usetimestamp="true" />
-                                </parallel>
-                                
-                                <unzip
-                                    src="${project.build.directory}/downloads/wgpu-linux-aarch64-${wgpu.native.build}.zip"
-                                    dest="${project.build.directory}/downloads-unzipped/linux-aarch64/"
-                                />
-                                <unzip
-                                    src="${project.build.directory}/downloads/wgpu-linux-x86_64-${wgpu.native.build}.zip"
-                                    dest="${project.build.directory}/downloads-unzipped/linux-x86_64/"
-                                />
-                                <unzip
-                                    src="${project.build.directory}/downloads/wgpu-macos-aarch64-${wgpu.native.build}.zip"
-                                    dest="${project.build.directory}/downloads-unzipped/macos-aarch64/"
-                                />
-                                <unzip
-                                    src="${project.build.directory}/downloads/wgpu-macos-x86_64-${wgpu.native.build}.zip"
-                                    dest="${project.build.directory}/downloads-unzipped/macos-x86_64/"
-                                />
-                                <unzip
-                                    src="${project.build.directory}/downloads/wgpu-windows-aarch64-msvc-${wgpu.native.build}.zip"
-                                    dest="${project.build.directory}/downloads-unzipped/windows-aarch64/"
-                                />
-                                <unzip
-                                    src="${project.build.directory}/downloads/wgpu-windows-x86_64-msvc-${wgpu.native.build}.zip"
-                                    dest="${project.build.directory}/downloads-unzipped/windows-x86_64/"
-                                />
-                            </target>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin> -->
+            </plugin>   
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-compiler-plugin</artifactId>
                 <version>3.15.0</version>
-            </plugin>
-            <plugin>
-                <groupId>org.apache.maven.plugins</groupId>
-                <artifactId>maven-surefire-plugin</artifactId>
-                <version>3.1.2</version>
-                <configuration>
-                    <argLine>
-                        -Djava.library.path=${maven.multiModuleProjectDirectory}/wgpu-native/target/debug:${project.build.directory}/downloads-unzipped/lib:${java.library.path}</argLine>
-                </configuration>
             </plugin>
         </plugins>
     </build>
