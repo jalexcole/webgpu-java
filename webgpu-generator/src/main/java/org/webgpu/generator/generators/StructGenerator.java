@@ -6,6 +6,7 @@ import java.lang.foreign.MemorySegment;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.SequencedCollection;
@@ -18,17 +19,22 @@ import org.webgpu.generator.domain.YamlModel;
 import org.webgpu.generator.domain.GpuStruct;
 import org.webgpu.generator.domain.GpuStruct.Member;
 
-import com.palantir.javapoet.ArrayTypeName;
 import com.palantir.javapoet.ClassName;
 import com.palantir.javapoet.CodeBlock;
 import com.palantir.javapoet.FieldSpec;
 import com.palantir.javapoet.JavaFile;
 import com.palantir.javapoet.MethodSpec;
 import com.palantir.javapoet.ParameterSpec;
+import com.palantir.javapoet.ParameterizedTypeName;
 import com.palantir.javapoet.TypeName;
 import com.palantir.javapoet.TypeSpec;
+import com.palantir.javapoet.TypeVariableName;
 
 public class StructGenerator {
+
+    private static final String EXTENSIONABLE = "Extensionable";
+    private static final String EXTENSIBLE = "Extensible";
+    private static final String CHAINED_STRUCT = "ChainedStruct";
 
     private final YamlModel yamlModel;
     private final String packageName;
@@ -38,6 +44,8 @@ public class StructGenerator {
     private static final String COMMON_ABSTRACT_STRUCT = "WGPUAbstractStruct";
 
     private final TypeName abstractStruct;
+
+    private final Map<ClassName, TypeSpec.Builder> structBuilders = new HashMap<>();
 
     public StructGenerator(YamlModel yamlModel, String packageName) {
         this.yamlModel = yamlModel;
@@ -58,12 +66,14 @@ public class StructGenerator {
         });
 
         final var javaFiles = yamlModel.getStructs().stream().map(e -> {
-            List<GpuStruct> children = parentToChildrenMap.getOrDefault(e.getName(), List.of());
+            List<GpuStruct> children = parentToChildrenMap.getOrDefault(e.getName(), Collections.emptyList());
             return generateStructClass(e, children);
         }).map(ts -> JavaFile.builder(packageName, ts).build()).collect(Collectors.toList());
 
         javaFiles.add(JavaFile.builder(packageName, generateStructInterface(yamlModel.getStructs())).build());
 
+        javaFiles.add(generateExtensibles());
+        javaFiles.add(this.generateExtensionables());
         return javaFiles;
 
     }
@@ -79,7 +89,7 @@ public class StructGenerator {
         return typeSpecBuild.build();
     }
 
-    private TypeSpec generateStructClass(GpuStruct e, SequencedCollection<GpuStruct> children) {
+    private TypeSpec generateStructClass(final GpuStruct e, final SequencedCollection<GpuStruct> children) {
         final TypeSpec.Builder structSpecBuilder = TypeSpec.classBuilder(Utils.toPascalCase(e.getName()));
         if (e.getDoc() != null) {
             structSpecBuilder.addJavadoc(e.getDoc());
@@ -91,7 +101,8 @@ public class StructGenerator {
 
         structSpecBuilder.addSuperinterfaces(Collections.singleton(Utils.map(COMMON_STRUCT)));
         // structSpecBuilder.addField(
-        //         FieldSpec.builder(MemorySegment.class, "memorySegment", Modifier.PROTECTED, Modifier.FINAL).build());
+        // FieldSpec.builder(MemorySegment.class, "memorySegment", Modifier.PROTECTED,
+        // Modifier.FINAL).build());
 
         // If this struct is extended by other structs, make it sealed
         if (!children.isEmpty()) {
@@ -112,6 +123,8 @@ public class StructGenerator {
         structSpecBuilder.addMethod(this.wrapperConstructor(""));
         structSpecBuilder.addField(addProvider(e.getName()));
         structSpecBuilder.addMethods(getterAndSetters(e));
+        this.addExtensibles(structSpecBuilder);
+        this.addExtensionable(structSpecBuilder);
 
         final var toStringMethod = generateToString(e);
         structSpecBuilder.addMethod(toStringMethod);
@@ -164,36 +177,6 @@ public class StructGenerator {
         return builder.build();
     }
 
-    private void addDefaultAssignment(CodeBlock.Builder initBlock, String fieldName, TypeName fieldType) {
-        if (fieldType.isPrimitive()) {
-            if (fieldType.equals(TypeName.BOOLEAN)) {
-                initBlock.addStatement("this.$N = false", fieldName);
-            } else if (fieldType.equals(TypeName.BYTE) || fieldType.equals(TypeName.SHORT) ||
-                    fieldType.equals(TypeName.INT) || fieldType.equals(TypeName.LONG)) {
-                initBlock.addStatement("this.$N = 0", fieldName);
-            } else if (fieldType.equals(TypeName.FLOAT)) {
-                initBlock.addStatement("this.$N = 0.0f", fieldName);
-            } else if (fieldType.equals(TypeName.DOUBLE)) {
-                initBlock.addStatement("this.$N = 0.0", fieldName);
-            } else if (fieldType.equals(TypeName.CHAR)) {
-                initBlock.addStatement("this.$N = '\\0'", fieldName);
-            }
-        } else if (fieldType instanceof ArrayTypeName) {
-            // For array types, use new Type[0]
-            ArrayTypeName arrayType = (ArrayTypeName) fieldType;
-            initBlock.addStatement("this.$N = new $T[0]", fieldName, arrayType.componentType());
-        } else if (fieldType.equals(ClassName.get(String.class))) {
-            // For String, use empty string
-            initBlock.addStatement("this.$N = \"\"", fieldName);
-        } else {
-            // For all other reference types (enums, abstract classes, interfaces, etc.),
-            // use null
-            initBlock.addStatement("this.$N = null", fieldName);
-        }
-    }
-
-    
-    
     public MethodSpec defaultConstructor(String doc) {
         return MethodSpec.constructorBuilder()
                 .addJavadoc(doc)
@@ -272,5 +255,125 @@ public class StructGenerator {
         toStringBuilder.addCode(CodeBlock.of(code.toString(), args.toArray()));
 
         return toStringBuilder.build();
+    }
+
+    private final JavaFile generateExtensibles() {
+
+        final TypeSpec.Builder extensiblesBuilder = TypeSpec.interfaceBuilder(EXTENSIBLE);
+        extensiblesBuilder.addModifiers(Modifier.PUBLIC, Modifier.SEALED);
+
+        final List<GpuStruct> extensibles = this.yamlModel.getStructs().stream()
+                .filter(s -> s.getType().equals("extensible")).toList();
+
+        for (GpuStruct extensible : extensibles) {
+            extensiblesBuilder
+                    .addPermittedSubclass(ClassName.get(packageName, Utils.toPascalCase(extensible.getName())));
+        }
+
+        ClassName extensionableClassName = ClassName.get(packageName, EXTENSIONABLE);
+        ClassName chainedStructClassName = ClassName.get(packageName, CHAINED_STRUCT);
+        TypeVariableName t = TypeVariableName.get("T", extensionableClassName);
+
+        TypeName iterableType = ParameterizedTypeName.get(
+                ClassName.get(Iterable.class),
+                TypeVariableName.get("T"));
+
+
+        MethodSpec hasNext = MethodSpec.methodBuilder("hasNext")
+                .addModifiers(Modifier.PUBLIC)
+                .addAnnotation(Override.class)
+                .returns(boolean.class)
+                .addCode("return getChainedStruct().isPresent();\n")
+                .build();
+        MethodSpec next = MethodSpec.methodBuilder("next")
+                .addModifiers(Modifier.PUBLIC)
+                .addAnnotation(Override.class)
+                .returns(extensionableClassName)
+                .addCode("return getChainedStruct().map(ChainedStruct::struct).orElse(null);\n")
+                .build();
+        TypeName iteratorType = ParameterizedTypeName.get(
+
+                ClassName.get(Iterator.class),
+
+                extensionableClassName
+
+        );
+        TypeSpec iterator = TypeSpec.anonymousClassBuilder("").addSuperinterface(iteratorType).addMethod(hasNext)
+                .addMethod(next).build();
+
+        var iteratorBuilder = MethodSpec.methodBuilder("iterator");
+        iteratorBuilder.addModifiers(Modifier.PUBLIC, Modifier.DEFAULT);
+        iteratorBuilder.addAnnotation(Override.class);
+        iteratorBuilder.returns(ParameterizedTypeName.get(ClassName.get(Iterator.class), extensionableClassName));
+        iteratorBuilder.addCode("return $L;\n", iterator);
+        extensiblesBuilder.addMethod(iteratorBuilder.build());
+
+        extensiblesBuilder
+                .addSuperinterface(ParameterizedTypeName.get(ClassName.get(Iterable.class), extensionableClassName));
+
+        ClassName chainable = ClassName.get(this.packageName + ".internal", "Chainable");
+        extensiblesBuilder.addSuperinterface(chainable);
+
+        return JavaFile.builder(packageName, extensiblesBuilder.build()).build();
+    }
+
+    private final void addExtensibles(TypeSpec.Builder structBuilder) {
+        String name = structBuilder.build().name();
+
+        this.yamlModel.getStructs().stream()
+                .filter(s -> Utils.toPascalCase(s.getName()).equals(name))
+
+                .filter(s -> s.getType().equals("extensible"))
+                .findFirst()
+                .ifPresent(s -> {
+                    // Add logic to handle the extensible struct
+                    structBuilder.addSuperinterface(ClassName.get(packageName, EXTENSIBLE));
+                });
+    }
+
+    private final JavaFile generateExtensionables() {
+        final TypeSpec.Builder extensionablesBuilder = TypeSpec.interfaceBuilder(EXTENSIONABLE);
+        extensionablesBuilder.addModifiers(Modifier.PUBLIC, Modifier.SEALED);
+
+        final List<GpuStruct> extensionables = this.yamlModel.getStructs().stream()
+                .filter(s -> s.getType().equals("extension")).toList();
+
+        for (GpuStruct extensionable : extensionables) {
+            extensionablesBuilder
+                    .addPermittedSubclass(ClassName.get(packageName, Utils.toPascalCase(extensionable.getName())));
+        }
+
+        ClassName chainable = ClassName.get(this.packageName + ".internal", "Chainable");
+        extensionablesBuilder.addSuperinterface(chainable);
+
+        return JavaFile.builder(packageName, extensionablesBuilder.build()).build();
+    }
+
+    private final void addExtensionable(TypeSpec.Builder structBuilder) {
+        String name = structBuilder.build().name();
+
+        this.yamlModel.getStructs().stream()
+                .filter(s -> Utils.toPascalCase(s.getName()).equals(name))
+                .filter(s -> s.getType().equals("extension"))
+                .findFirst()
+                .ifPresent(s -> {
+                    // Add logic to handle the extensionable struct
+                    structBuilder.addSuperinterface(ClassName.get(packageName, EXTENSIONABLE));
+                });
+    }
+
+    @FunctionalInterface
+    private interface Rule {
+        public void apply(Map<ClassName, TypeSpec.Builder> context);
+    }
+
+    private void initialize() {
+        this.yamlModel.getStructs().forEach(s -> {
+            String name = Utils.toPascalCase(s.getName());
+            ClassName className = ClassName.get(packageName, name);
+
+            TypeSpec.Builder structBuilder = TypeSpec.classBuilder(className);
+            this.structBuilders.put(className, structBuilder);
+        });
     }
 }

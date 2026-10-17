@@ -54,7 +54,7 @@ public final class AdapterImpl implements Adapter, WebGPUObjectImpl {
     @Override
     public Status getInfo(AdapterInfo info) {
         final var adapterInfo = StructTools.fetchSegment(info);
-        final var statusCode = webgpu_h.wgpuAdapterGetInfo(this.memorySegment, adapterInfo);
+        final int statusCode = webgpu_h.wgpuAdapterGetInfo(this.memorySegment, adapterInfo);
         return Status.values()[statusCode];
     }
 

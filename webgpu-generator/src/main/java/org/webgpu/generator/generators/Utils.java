@@ -2,8 +2,6 @@ package org.webgpu.generator.generators;
 
 import java.lang.foreign.MemorySegment;
 import java.lang.reflect.Type;
-import java.nio.ByteBuffer;
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 

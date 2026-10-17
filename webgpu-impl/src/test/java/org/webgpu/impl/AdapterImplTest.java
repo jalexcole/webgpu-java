@@ -2,7 +2,6 @@ package org.webgpu.impl;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.webgpu.api.Adapter;
@@ -19,16 +18,10 @@ import org.webgpu.api.RequestDeviceStatus;
 import org.webgpu.api.Status;
 import org.webgpu.api.SupportedFeatures;
 import org.webgpu.api.WGPU;
-import org.webgpu.panama.NativeLibraryLoader;
 
 class AdapterImplTest {
 
     private AdapterImpl adapter;
-
-    // @BeforeAll
-    // static void beforeClass() {
-    //     NativeLibraryLoader.loadLibrary();
-    // }
 
     @BeforeEach
     void createAdapter() {
