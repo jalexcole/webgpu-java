@@ -3,8 +3,12 @@ package org.webgpu.impl.spi;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
+import java.util.Optional;
 
+import org.webgpu.api.ChainedStruct;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.TextureFormat;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.RenderBundleEncoderDescriptorProvider;
 import org.webgpu.impl.util.StringViewMapper;
 import org.webgpu.panama.WGPURenderBundleEncoderDescriptor;
@@ -94,6 +98,19 @@ public class RenderBundleEncoderDescriptorProviderImpl implements RenderBundleEn
     public void stencilReadOnly(MemorySegment structPtr, boolean stencilReadOnly) {
         WGPURenderBundleEncoderDescriptor.stencilReadOnly(structPtr,
                 stencilReadOnly ? webgpu_h.WGPU_TRUE() : webgpu_h.WGPU_FALSE());
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }

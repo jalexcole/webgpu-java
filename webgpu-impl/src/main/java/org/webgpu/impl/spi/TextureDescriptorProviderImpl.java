@@ -3,12 +3,16 @@ package org.webgpu.impl.spi;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
+import java.util.Optional;
 import java.util.Set;
 
+import org.webgpu.api.ChainedStruct;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.Extent3D;
 import org.webgpu.api.TextureDimension;
 import org.webgpu.api.TextureFormat;
 import org.webgpu.api.TextureUsage;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.TextureDescriptorProvider;
 import org.webgpu.impl.util.BitPacker;
 import org.webgpu.impl.util.StringViewMapper;
@@ -124,6 +128,19 @@ public class TextureDescriptorProviderImpl implements TextureDescriptorProvider 
         }
         WGPUTextureDescriptor.viewFormats(structPtr, viewFormatsPtr);
         WGPUTextureDescriptor.viewFormatCount(structPtr, viewFormats.length);
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }

@@ -133,39 +133,6 @@ public class StructGenerator {
         return structSpecBuilder.build();
     }
 
-    private void addingFields(GpuStruct e, final TypeSpec.Builder structSpecBuilder) {
-        // Adding Fields.
-        e.getMembers().forEach(m -> {
-            final FieldSpec field = FieldSpec
-                    .builder(Utils.map(m.getType()), Utils.toCamelCase(m.getName()), Modifier.PRIVATE)
-                    // .initializer(CodeBlock.of("new $T()", Utils.map(m.getType())))
-                    .build();
-
-            structSpecBuilder.addField(field);
-        });
-    }
-
-    private void oldAddGettersAndSetters(GpuStruct e, final TypeSpec.Builder structSpecBuilder) {
-        // Adding getters
-        e.getMembers().forEach(m -> {
-            final MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(Utils.toCamelCase(m.getName()))
-                    .addModifiers(Modifier.PUBLIC)
-                    .returns(Utils.map(m.getType()));
-            methodBuilder.addStatement("return this.$N", Utils.toCamelCase(m.getName()));
-            structSpecBuilder.addMethod(methodBuilder.build());
-        });
-
-        // Adding setters
-        e.getMembers().forEach(m -> {
-            final MethodSpec.Builder methodBuilder = MethodSpec.methodBuilder(Utils.toCamelCase(m.getName()))
-                    .addModifiers(Modifier.PUBLIC)
-                    .returns(void.class)
-                    .addParameter(Utils.map(m.getType()), Utils.toCamelCase(m.getName()));
-            methodBuilder.addStatement("this.$N = $N", Utils.toCamelCase(m.getName()), Utils.toCamelCase(m.getName()));
-            structSpecBuilder.addMethod(methodBuilder.build());
-        });
-    }
-
     public FieldSpec addProvider(String name) {
         final ClassName providerName = ClassName.get(packageName + ".spi", Utils.toPascalCase(name) + "Provider");
         final ClassName registry = ClassName.get(packageName + ".spi", "StructProviderRegistry");

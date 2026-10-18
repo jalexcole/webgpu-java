@@ -2,8 +2,12 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
+import org.webgpu.api.ChainedStruct;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.TextureComponentSwizzle;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.TextureComponentSwizzleDescriptorProvider;
 import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPUTextureComponentSwizzleDescriptor;
@@ -29,6 +33,19 @@ public class TextureComponentSwizzleDescriptorProviderImpl implements TextureCom
     public void swizzle(MemorySegment structPtr, TextureComponentSwizzle swizzle) {
         final MemorySegment swizzlePtr = StructTools.fetchSegment(swizzle);
         WGPUTextureComponentSwizzleDescriptor.swizzle(structPtr, swizzlePtr);
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }

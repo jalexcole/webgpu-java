@@ -2,13 +2,20 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
 import org.jspecify.annotations.NullMarked;
 import org.webgpu.api.AdapterType;
 import org.webgpu.api.BackendType;
+import org.webgpu.api.ChainedStruct;
+import org.webgpu.api.Extensionable;
+import org.webgpu.api.SType;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.AdapterInfoProvider;
 import org.webgpu.impl.util.StringViewMapper;
+import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPUAdapterInfo;
+import org.webgpu.panama.WGPUChainedStruct;
 
 @NullMarked
 public class AdapterInfoProviderImpl implements AdapterInfoProvider {
@@ -124,6 +131,27 @@ public class AdapterInfoProviderImpl implements AdapterInfoProvider {
     @Override
     public void subgroupMaxSize(MemorySegment structPtr, int subgroupMaxSize) {
         WGPUAdapterInfo.subgroupMaxSize(structPtr, subgroupMaxSize);
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr, ChainedStruct<T> chainedStruct) {
+        SType sType = chainedStruct.sType();
+        Extensionable extensionable = chainedStruct.struct();
+
+        MemorySegment extensionableSegment = StructTools.fetchSegment((WGPUStruct) extensionable);
+
+        MemorySegment chainedStructSegment = WGPUChainedStruct.allocate(arena);
+        WGPUChainedStruct.sType(chainedStructSegment, sType.value());
+        WGPUChainedStruct.next(chainedStructSegment, extensionableSegment);
+
+        WGPUAdapterInfo.nextInChain(structPtr, chainedStructSegment);
+        
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 

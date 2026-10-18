@@ -2,13 +2,17 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 import java.util.Set;
 
+import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.CompositeAlphaMode;
 import org.webgpu.api.Device;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.PresentMode;
 import org.webgpu.api.TextureFormat;
 import org.webgpu.api.TextureUsage;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.SurfaceConfigurationProvider;
 import org.webgpu.impl.DeviceImpl;
 import org.webgpu.panama.WGPUSurfaceConfiguration;
@@ -107,6 +111,19 @@ public class SurfaceConfigurationProviderImpl implements SurfaceConfigurationPro
     @Override
     public void presentMode(MemorySegment structPtr, PresentMode presentMode) {
         WGPUSurfaceConfiguration.presentMode(structPtr, presentMode.value());
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }

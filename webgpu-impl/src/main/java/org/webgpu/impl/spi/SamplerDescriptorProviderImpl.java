@@ -2,11 +2,15 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
 import org.webgpu.api.AddressMode;
+import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.CompareFunction;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.FilterMode;
 import org.webgpu.api.MipmapFilterMode;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.SamplerDescriptorProvider;
 import org.webgpu.panama.WGPUSamplerDescriptor;
 
@@ -151,6 +155,19 @@ public class SamplerDescriptorProviderImpl implements SamplerDescriptorProvider 
     public void maxAnisotropy(MemorySegment structPtr, short maxAnisotropy) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'maxAnisotropy'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }

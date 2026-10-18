@@ -2,17 +2,24 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
+import org.jspecify.annotations.NullMarked;
+
+import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.CompareFunction;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.OptionalBool;
 import org.webgpu.api.StencilFaceState;
 import org.webgpu.api.TextureFormat;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.DepthStencilStateProvider;
 import org.webgpu.panama.WGPUDepthStencilState;
 
 /**
  * DepthStencilStateProviderImpl
  */
+@NullMarked
 public class DepthStencilStateProviderImpl implements DepthStencilStateProvider {
     private final Arena arena = Arena.ofAuto();
 
@@ -139,6 +146,19 @@ public class DepthStencilStateProviderImpl implements DepthStencilStateProvider 
     public void depthBiasClamp(MemorySegment structPtr, float depthBiasClamp) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'depthBiasClamp'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }

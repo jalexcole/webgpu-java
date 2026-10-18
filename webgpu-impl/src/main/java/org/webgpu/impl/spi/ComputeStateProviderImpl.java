@@ -2,9 +2,14 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
+import org.jspecify.annotations.NullMarked;
+import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.ConstantEntry;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.ShaderModule;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.ComputeStateProvider;
 import org.webgpu.impl.ShaderModuleImpl;
 import org.webgpu.impl.util.StringViewMapper;
@@ -15,6 +20,7 @@ import org.webgpu.panama.WGPUComputeState;
 /**
  * ComputeStateProviderImpl
  */
+@NullMarked 
 public class ComputeStateProviderImpl implements ComputeStateProvider {
 
     private final Arena arena = Arena.ofAuto();
@@ -87,6 +93,19 @@ public class ComputeStateProviderImpl implements ComputeStateProvider {
 
         WGPUComputeState.constants(structPtr, constantsPtr);
         WGPUComputeState.constantCount(structPtr, constants.length);
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }

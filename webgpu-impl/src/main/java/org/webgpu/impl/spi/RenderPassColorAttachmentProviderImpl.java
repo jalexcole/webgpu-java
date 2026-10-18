@@ -2,11 +2,15 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
+import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.Color;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.LoadOp;
 import org.webgpu.api.StoreOp;
 import org.webgpu.api.TextureView;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.RenderPassColorAttachmentProvider;
 import org.webgpu.panama.WGPURenderPassColorAttachment;
 
@@ -91,6 +95,19 @@ public class RenderPassColorAttachmentProviderImpl implements RenderPassColorAtt
     public void clearValue(MemorySegment structPtr, Color clearValue) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'clearValue'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }
