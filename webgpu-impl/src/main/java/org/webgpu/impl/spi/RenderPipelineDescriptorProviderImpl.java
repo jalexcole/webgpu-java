@@ -14,6 +14,12 @@ import org.webgpu.api.PrimitiveState;
 import org.webgpu.api.VertexState;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.RenderPipelineDescriptorProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
+import org.webgpu.impl.PipelineLayoutImpl;
+import org.webgpu.impl.util.StringViewMapper;
+import org.webgpu.impl.util.StructTools;
+import org.webgpu.panama.WGPUDepthStencilState;
+import org.webgpu.panama.WGPUFragmentState;
 import org.webgpu.panama.WGPURenderPipelineDescriptor;
 
 /**
@@ -29,86 +35,90 @@ public class RenderPipelineDescriptorProviderImpl implements RenderPipelineDescr
 
     @Override
     public String label(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'label'");
+        return StringViewMapper.map(WGPURenderPipelineDescriptor.label(structPtr));
     }
 
     @Override
     public PipelineLayout layout(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'layout'");
+        MemorySegment layout = WGPURenderPipelineDescriptor.layout(structPtr);
+        return layout.equals(MemorySegment.NULL) ? null : new PipelineLayoutImpl(layout);
     }
 
     @Override
     public VertexState vertex(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'vertex'");
+        return StructTools.placeSegment(WGPURenderPipelineDescriptor.vertex(structPtr), VertexState.class);
     }
 
     @Override
     public PrimitiveState primitive(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'primitive'");
+        return StructTools.placeSegment(WGPURenderPipelineDescriptor.primitive(structPtr), PrimitiveState.class);
     }
 
     @Override
     public DepthStencilState depthStencil(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthStencil'");
+        MemorySegment depthStencil = WGPURenderPipelineDescriptor.depthStencil(structPtr);
+        return depthStencil.equals(MemorySegment.NULL) ? null
+                : StructTools.placeSegment(
+                        WGPUDepthStencilState.reinterpret(depthStencil, 1, arena, ignored -> {
+                        }),
+                        DepthStencilState.class);
     }
 
     @Override
     public MultisampleState multisample(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'multisample'");
+        return StructTools.placeSegment(WGPURenderPipelineDescriptor.multisample(structPtr), MultisampleState.class);
     }
 
     @Override
     public FragmentState fragment(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'fragment'");
+        MemorySegment fragment = WGPURenderPipelineDescriptor.fragment(structPtr);
+        return fragment.equals(MemorySegment.NULL) ? null
+                : StructTools.placeSegment(WGPUFragmentState.reinterpret(fragment, 1, arena, ignored -> {
+                }),
+                        FragmentState.class);
     }
 
     @Override
     public void label(MemorySegment structPtr, String label) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'label'");
+        WGPURenderPipelineDescriptor.label(structPtr, StringViewMapper.map(label, arena));
     }
 
     @Override
     public void layout(MemorySegment structPtr, PipelineLayout layout) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'layout'");
+        WGPURenderPipelineDescriptor.layout(structPtr,
+                layout == null ? MemorySegment.NULL : ((PipelineLayoutImpl) layout).ptr());
     }
 
     @Override
     public void vertex(MemorySegment structPtr, VertexState vertex) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'vertex'");
+        WGPURenderPipelineDescriptor.vertex(structPtr, StructTools.fetchSegment(vertex));
     }
 
     @Override
     public void primitive(MemorySegment structPtr, PrimitiveState primitive) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'primitive'");
+        WGPURenderPipelineDescriptor.primitive(structPtr, StructTools.fetchSegment(primitive));
     }
 
     @Override
     public void depthStencil(MemorySegment structPtr, DepthStencilState depthStencil) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthStencil'");
+        WGPURenderPipelineDescriptor.depthStencil(structPtr,
+                depthStencil == null ? MemorySegment.NULL : StructTools.fetchSegment(depthStencil));
     }
 
     @Override
     public void multisample(MemorySegment structPtr, MultisampleState multisample) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'multisample'");
+        WGPURenderPipelineDescriptor.multisample(structPtr, StructTools.fetchSegment(multisample));
     }
 
     @Override
     public void fragment(MemorySegment structPtr, FragmentState fragment) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'fragment'");
+        WGPURenderPipelineDescriptor.fragment(structPtr,
+                fragment == null ? MemorySegment.NULL : StructTools.fetchSegment(fragment));
+    }
+
+    @Override
+    public Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        throw new UnsupportedOperationException("getChainedStruct is not implemented for RenderPipelineDescriptor");
     }
 
     @Override
@@ -116,12 +126,6 @@ public class RenderPipelineDescriptorProviderImpl implements RenderPipelineDescr
             ChainedStruct<T> chainedStruct) {
         // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
-    }
-
-    @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
     }
 
 }

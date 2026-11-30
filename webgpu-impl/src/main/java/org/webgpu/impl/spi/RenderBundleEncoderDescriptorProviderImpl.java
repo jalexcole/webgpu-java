@@ -10,6 +10,7 @@ import org.webgpu.api.Extensionable;
 import org.webgpu.api.TextureFormat;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.RenderBundleEncoderDescriptorProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.util.StringViewMapper;
 import org.webgpu.panama.WGPURenderBundleEncoderDescriptor;
 import org.webgpu.panama.webgpu_h;
@@ -32,8 +33,15 @@ public class RenderBundleEncoderDescriptorProviderImpl implements RenderBundleEn
 
     @Override
     public TextureFormat[] colorFormats(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colorFormats'");
+        long count = WGPURenderBundleEncoderDescriptor.colorFormatCount(structPtr);
+        TextureFormat[] result = new TextureFormat[Math.toIntExact(count)];
+        if (count == 0) return result;
+        MemorySegment values = WGPURenderBundleEncoderDescriptor.colorFormats(structPtr)
+                .reinterpret(Math.multiplyExact(count, Integer.BYTES));
+        for (int i = 0; i < result.length; i++) {
+            result[i] = TextureFormat.values()[values.getAtIndex(ValueLayout.JAVA_INT, i)];
+        }
+        return result;
     }
 
     @Override
@@ -103,14 +111,12 @@ public class RenderBundleEncoderDescriptorProviderImpl implements RenderBundleEn
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for RenderBundleEncoderDescriptor");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPURenderBundleEncoderDescriptor.nextInChain(structPtr));
     }
 
 }

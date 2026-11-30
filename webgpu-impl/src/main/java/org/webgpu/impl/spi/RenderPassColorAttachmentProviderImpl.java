@@ -12,6 +12,9 @@ import org.webgpu.api.StoreOp;
 import org.webgpu.api.TextureView;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.RenderPassColorAttachmentProvider;
+import org.webgpu.impl.TextureViewImpl;
+import org.webgpu.impl.util.ChainedStructMapper;
+import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPURenderPassColorAttachment;
 
 /**
@@ -22,92 +25,90 @@ public class RenderPassColorAttachmentProviderImpl implements RenderPassColorAtt
 
     @Override
     public MemorySegment initializer() {
-        return WGPURenderPassColorAttachment.allocate(arena);
+        MemorySegment structPtr = WGPURenderPassColorAttachment.allocate(arena);
+        WGPURenderPassColorAttachment.depthSlice(structPtr, -1);
+        return structPtr;
     }
 
     @Override
-    public TextureView view(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'view'");
+    public TextureViewImpl view(MemorySegment structPtr) {
+        final var textureViewPtr = WGPURenderPassColorAttachment.view(structPtr);
+        return new TextureViewImpl(textureViewPtr);
     }
 
     @Override
     public int depthSlice(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthSlice'");
+        return WGPURenderPassColorAttachment.depthSlice(structPtr);
     }
 
     @Override
-    public TextureView resolveTarget(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'resolveTarget'");
+    public TextureViewImpl resolveTarget(MemorySegment structPtr) {
+        final var textureViewPtr = WGPURenderPassColorAttachment.resolveTarget(structPtr);
+        return new TextureViewImpl(textureViewPtr);
     }
 
     @Override
     public LoadOp loadOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'loadOp'");
+        int loadOpValue = WGPURenderPassColorAttachment.loadOp(structPtr);
+        return LoadOp.values()[loadOpValue];
     }
 
     @Override
     public StoreOp storeOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'storeOp'");
+        int loadOpValue = WGPURenderPassColorAttachment.storeOp(structPtr);
+        return StoreOp.values()[loadOpValue];
     }
 
     @Override
     public Color clearValue(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'clearValue'");
+        var colorPtr = WGPURenderPassColorAttachment.clearValue(structPtr);
+        return StructTools.placeSegment(colorPtr, Color.class);
     }
 
     @Override
     public void view(MemorySegment structPtr, TextureView view) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'view'");
+        TextureViewImpl textureViewImpl = (TextureViewImpl) view;
+        MemorySegment textureViewPtr = textureViewImpl.ptr();
+        WGPURenderPassColorAttachment.view(structPtr, textureViewPtr);
+
     }
 
     @Override
     public void depthSlice(MemorySegment structPtr, int depthSlice) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthSlice'");
+        WGPURenderPassColorAttachment.depthSlice(structPtr, depthSlice);
     }
 
     @Override
     public void resolveTarget(MemorySegment structPtr, TextureView resolveTarget) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'resolveTarget'");
+        MemorySegment resolveTargetPtr = ((TextureViewImpl) resolveTarget).ptr();
+        WGPURenderPassColorAttachment.resolveTarget(structPtr, resolveTargetPtr);
     }
 
     @Override
     public void loadOp(MemorySegment structPtr, LoadOp loadOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'loadOp'");
+        WGPURenderPassColorAttachment.loadOp(structPtr, loadOp.value());
     }
 
     @Override
     public void storeOp(MemorySegment structPtr, StoreOp storeOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'storeOp'");
+        WGPURenderPassColorAttachment.storeOp(structPtr, storeOp.value());
     }
 
     @Override
     public void clearValue(MemorySegment structPtr, Color clearValue) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'clearValue'");
+        var colorPtr = StructTools.fetchSegment(clearValue);
+        WGPURenderPassColorAttachment.clearValue(structPtr, colorPtr);
     }
 
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for RenderPassColorAttachment");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPURenderPassColorAttachment.nextInChain(structPtr));
     }
 
 }

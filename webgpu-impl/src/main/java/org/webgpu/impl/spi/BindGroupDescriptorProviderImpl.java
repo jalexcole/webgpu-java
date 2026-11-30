@@ -11,11 +11,12 @@ import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.Extensionable;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.BindGroupDescriptorProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.BindGroupLayoutImpl;
 import org.webgpu.impl.util.StructTools;
 import org.webgpu.impl.util.StringViewMapper;
-import org.webgpu.panama.WGPUBindGroupEntry;
 import org.webgpu.panama.WGPUBindGroupDescriptor;
+import org.webgpu.panama.WGPUBindGroupEntry;
 
 @NullMarked
 public class BindGroupDescriptorProviderImpl implements BindGroupDescriptorProvider {
@@ -96,14 +97,12 @@ public class BindGroupDescriptorProviderImpl implements BindGroupDescriptorProvi
 	@Override
 	public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
 			ChainedStruct<T> chainedStruct) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+		throw new UnsupportedOperationException("addChainedStruct is not implemented for BindGroupDescriptor");
 	}
 
 	@Override
-	public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+	public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+		return ChainedStructMapper.map(WGPUBindGroupDescriptor.nextInChain(structPtr));
 	}
 
 }

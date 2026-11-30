@@ -13,6 +13,11 @@ import org.webgpu.api.TextureUsage;
 import org.webgpu.api.TextureViewDimension;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.TextureViewDescriptorProvider;
+import org.webgpu.impl.util.BitPacker;
+import org.webgpu.impl.util.ChainedStructMapper;
+import org.webgpu.impl.util.StringViewMapper;
+import org.webgpu.impl.util.StructTools;
+import org.webgpu.panama.WGPUChainedStruct;
 import org.webgpu.panama.WGPUTextureViewDescriptor;
 
 /**
@@ -28,20 +33,17 @@ public class TextureViewDescriptorProviderImpl implements TextureViewDescriptorP
 
     @Override
     public String label(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'label'");
+        return StringViewMapper.map(WGPUTextureViewDescriptor.label(structPtr));
     }
 
     @Override
     public TextureFormat format(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'format'");
+        return TextureFormat.values()[WGPUTextureViewDescriptor.format(structPtr)];
     }
 
     @Override
     public TextureViewDimension dimension(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dimension'");
+        return TextureViewDimension.values()[WGPUTextureViewDescriptor.dimension(structPtr)];
     }
 
     @Override
@@ -72,26 +74,22 @@ public class TextureViewDescriptorProviderImpl implements TextureViewDescriptorP
 
     @Override
     public Set<TextureUsage> usage(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'usage'");
+        return BitPacker.unpack(WGPUTextureViewDescriptor.usage(structPtr), TextureUsage.class);
     }
 
     @Override
     public void label(MemorySegment structPtr, String label) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'label'");
+        WGPUTextureViewDescriptor.label(structPtr, StringViewMapper.map(label, arena));
     }
 
     @Override
     public void format(MemorySegment structPtr, TextureFormat format) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'format'");
+        WGPUTextureViewDescriptor.format(structPtr, format.value());
     }
 
     @Override
     public void dimension(MemorySegment structPtr, TextureViewDimension dimension) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'dimension'");
+        WGPUTextureViewDescriptor.dimension(structPtr, dimension.value());
     }
 
     @Override
@@ -116,27 +114,26 @@ public class TextureViewDescriptorProviderImpl implements TextureViewDescriptorP
 
     @Override
     public void aspect(MemorySegment structPtr, TextureAspect aspect) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aspect'");
+        WGPUTextureViewDescriptor.aspect(structPtr, aspect.value());
     }
 
     @Override
     public void usage(MemorySegment structPtr, Set<TextureUsage> usage) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'usage'");
+        WGPUTextureViewDescriptor.usage(structPtr, BitPacker.pack(usage));
     }
 
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        final MemorySegment extensionPtr = StructTools.fetchSegment(chainedStruct.struct());
+        WGPUChainedStruct.sType(extensionPtr, chainedStruct.sType().value());
+        WGPUChainedStruct.next(extensionPtr, WGPUTextureViewDescriptor.nextInChain(structPtr));
+        WGPUTextureViewDescriptor.nextInChain(structPtr, extensionPtr);
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUTextureViewDescriptor.nextInChain(structPtr));
     }
 
 }

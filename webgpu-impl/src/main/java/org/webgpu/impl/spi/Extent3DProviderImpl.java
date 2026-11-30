@@ -19,38 +19,32 @@ public class Extent3DProviderImpl implements Extent3DProvider {
 
     @Override
     public int width(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'width'");
+        return WGPUExtent3D.width(structPtr);
     }
 
     @Override
     public int height(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'height'");
+        return WGPUExtent3D.height(structPtr);
     }
 
     @Override
     public int depthOrArrayLayers(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthOrArrayLayers'");
+        return WGPUExtent3D.depthOrArrayLayers(structPtr);
     }
 
     @Override
     public void width(MemorySegment structPtr, int width) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'width'");
+        WGPUExtent3D.width(structPtr, width);
     }
 
     @Override
     public void height(MemorySegment structPtr, int height) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'height'");
+        WGPUExtent3D.height(structPtr, height);
     }
 
     @Override
     public void depthOrArrayLayers(MemorySegment structPtr, int depthOrArrayLayers) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthOrArrayLayers'");
+        WGPUExtent3D.depthOrArrayLayers(structPtr, depthOrArrayLayers);
     }
 
 }

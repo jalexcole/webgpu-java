@@ -58,5 +58,9 @@ public class SurfaceImpl implements Surface {
 	public void setLabel(String label) {
 		throw new WGPUException(new UnsupportedOperationException("Unimplemented method 'setLabel'"));
 	}
+
+	public MemorySegment ptr() {
+		return memorySegment;
+	}
     
 }

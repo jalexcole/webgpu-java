@@ -2,6 +2,7 @@ package org.webgpu.impl;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Map;
 import java.util.WeakHashMap;
 
 import org.jspecify.annotations.NullMarked;
@@ -25,9 +26,9 @@ import org.webgpu.panama.webgpu_h;
 public final class AdapterImpl implements Adapter, WebGPUObjectImpl {
 
     private final MemorySegment memorySegment;
-    private final Arena arena = Arena.ofAuto();
+    private final Arena arena = Arena.ofShared();
 
-    private final WeakHashMap<MemorySegment, DeviceImpl> deviceCache = new WeakHashMap<>();
+    private final Map<MemorySegment, DeviceImpl> deviceCache = new WeakHashMap<>();
 
     public AdapterImpl(MemorySegment memorySegment) {
         this.memorySegment = memorySegment;

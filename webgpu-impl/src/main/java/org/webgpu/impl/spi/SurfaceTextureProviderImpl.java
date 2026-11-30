@@ -10,6 +10,7 @@ import org.webgpu.api.SurfaceGetCurrentTextureStatus;
 import org.webgpu.api.Texture;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.SurfaceTextureProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.TextureImpl;
 import org.webgpu.panama.WGPUSurfaceTexture;
 
@@ -48,14 +49,12 @@ public class SurfaceTextureProviderImpl implements SurfaceTextureProvider {
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for SurfaceTexture");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUSurfaceTexture.nextInChain(structPtr));
     }
 
 }

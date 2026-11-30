@@ -11,6 +11,7 @@ import org.webgpu.api.Extensionable;
 import org.webgpu.api.SType;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.SurfaceSourceMetalLayerProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPUChainedStruct;
 import org.webgpu.panama.WGPUSurfaceSourceMetalLayer;
@@ -54,9 +55,8 @@ public class SurfaceSourceMetalLayerProviderImpl implements SurfaceSourceMetalLa
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUChainedStruct.next(WGPUSurfaceSourceMetalLayer.chain(structPtr)));
     }
 
 }

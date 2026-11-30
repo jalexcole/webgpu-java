@@ -12,6 +12,8 @@ import org.webgpu.api.FilterMode;
 import org.webgpu.api.MipmapFilterMode;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.SamplerDescriptorProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
+import org.webgpu.impl.util.StringViewMapper;
 import org.webgpu.panama.WGPUSamplerDescriptor;
 
 /**
@@ -27,147 +29,123 @@ public class SamplerDescriptorProviderImpl implements SamplerDescriptorProvider 
 
     @Override
     public String label(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'label'");
+        return StringViewMapper.map(WGPUSamplerDescriptor.label(structPtr));
     }
 
     @Override
     public AddressMode addressModeU(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addressModeU'");
+        return AddressMode.values()[WGPUSamplerDescriptor.addressModeU(structPtr)];
     }
 
     @Override
     public AddressMode addressModeV(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addressModeV'");
+        return AddressMode.values()[WGPUSamplerDescriptor.addressModeV(structPtr)];
     }
 
     @Override
     public AddressMode addressModeW(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addressModeW'");
+        return AddressMode.values()[WGPUSamplerDescriptor.addressModeW(structPtr)];
     }
 
     @Override
     public FilterMode magFilter(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'magFilter'");
+        return FilterMode.values()[WGPUSamplerDescriptor.magFilter(structPtr)];
     }
 
     @Override
     public FilterMode minFilter(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'minFilter'");
+        return FilterMode.values()[WGPUSamplerDescriptor.minFilter(structPtr)];
     }
 
     @Override
     public MipmapFilterMode mipmapFilter(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'mipmapFilter'");
+        return MipmapFilterMode.values()[WGPUSamplerDescriptor.mipmapFilter(structPtr)];
     }
 
     @Override
     public float lodMinClamp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'lodMinClamp'");
+        return WGPUSamplerDescriptor.lodMinClamp(structPtr);
     }
 
     @Override
     public float lodMaxClamp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'lodMaxClamp'");
+        return WGPUSamplerDescriptor.lodMaxClamp(structPtr);
     }
 
     @Override
     public CompareFunction compare(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'compare'");
+        return CompareFunction.values()[WGPUSamplerDescriptor.compare(structPtr)];
     }
 
     @Override
     public short maxAnisotropy(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'maxAnisotropy'");
+        return (short) WGPUSamplerDescriptor.maxAnisotropy(structPtr);
     }
 
     @Override
     public void label(MemorySegment structPtr, String label) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'label'");
+        WGPUSamplerDescriptor.label(structPtr, StringViewMapper.map(label, arena));
     }
 
     @Override
     public void addressModeU(MemorySegment structPtr, AddressMode addressModeU) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addressModeU'");
+        WGPUSamplerDescriptor.addressModeU(structPtr, addressModeU.value());
     }
 
     @Override
     public void addressModeV(MemorySegment structPtr, AddressMode addressModeV) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addressModeV'");
+        WGPUSamplerDescriptor.addressModeV(structPtr, addressModeV.value());
     }
 
     @Override
     public void addressModeW(MemorySegment structPtr, AddressMode addressModeW) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addressModeW'");
+        WGPUSamplerDescriptor.addressModeW(structPtr, addressModeW.value());
     }
 
     @Override
     public void magFilter(MemorySegment structPtr, FilterMode magFilter) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'magFilter'");
+        WGPUSamplerDescriptor.magFilter(structPtr, magFilter.value());
     }
 
     @Override
     public void minFilter(MemorySegment structPtr, FilterMode minFilter) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'minFilter'");
+        WGPUSamplerDescriptor.minFilter(structPtr, minFilter.value());
     }
 
     @Override
     public void mipmapFilter(MemorySegment structPtr, MipmapFilterMode mipmapFilter) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'mipmapFilter'");
+        WGPUSamplerDescriptor.mipmapFilter(structPtr, mipmapFilter.value());
     }
 
     @Override
     public void lodMinClamp(MemorySegment structPtr, float lodMinClamp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'lodMinClamp'");
+        WGPUSamplerDescriptor.lodMinClamp(structPtr, lodMinClamp);
     }
 
     @Override
     public void lodMaxClamp(MemorySegment structPtr, float lodMaxClamp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'lodMaxClamp'");
+        WGPUSamplerDescriptor.lodMaxClamp(structPtr, lodMaxClamp);
     }
 
     @Override
     public void compare(MemorySegment structPtr, CompareFunction compare) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'compare'");
+        WGPUSamplerDescriptor.compare(structPtr, compare.value());
     }
 
     @Override
     public void maxAnisotropy(MemorySegment structPtr, short maxAnisotropy) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'maxAnisotropy'");
+        WGPUSamplerDescriptor.maxAnisotropy(structPtr, maxAnisotropy);
     }
 
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
         throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUSamplerDescriptor.nextInChain(structPtr));
     }
 
 }

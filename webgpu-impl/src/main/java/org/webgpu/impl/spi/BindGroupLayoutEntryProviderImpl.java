@@ -21,10 +21,11 @@ import org.webgpu.api.TextureSampleType;
 import org.webgpu.api.TextureViewDimension;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.BindGroupLayoutEntryProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.util.BitPacker;
 import org.webgpu.panama.WGPUBindGroupLayoutEntry;
-import org.webgpu.panama.WGPUSamplerBindingLayout;
 import org.webgpu.panama.WGPUBufferBindingLayout;
+import org.webgpu.panama.WGPUSamplerBindingLayout;
 import org.webgpu.panama.WGPUStorageTextureBindingLayout;
 import org.webgpu.panama.WGPUTextureBindingLayout;
 
@@ -164,12 +165,11 @@ public class BindGroupLayoutEntryProviderImpl implements BindGroupLayoutEntryPro
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for BindGroupLayoutEntry");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUBindGroupLayoutEntry.nextInChain(structPtr));
     }
 }

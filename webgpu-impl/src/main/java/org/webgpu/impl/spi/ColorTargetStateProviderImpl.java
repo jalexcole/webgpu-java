@@ -16,10 +16,11 @@ import org.webgpu.api.Extensionable;
 import org.webgpu.api.TextureFormat;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.ColorTargetStateProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.util.BitPacker;
+import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPUBlendState;
 import org.webgpu.panama.WGPUColorTargetState;
-import org.webgpu.impl.util.StructTools;
 
 public class ColorTargetStateProviderImpl implements ColorTargetStateProvider {
 
@@ -95,12 +96,11 @@ public class ColorTargetStateProviderImpl implements ColorTargetStateProvider {
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for ColorTargetState");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUColorTargetState.nextInChain(structPtr));
     }
 }

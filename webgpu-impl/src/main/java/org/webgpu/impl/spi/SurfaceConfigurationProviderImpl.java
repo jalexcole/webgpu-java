@@ -2,6 +2,7 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.lang.foreign.ValueLayout;
 import java.util.Optional;
 import java.util.Set;
 
@@ -14,6 +15,8 @@ import org.webgpu.api.TextureFormat;
 import org.webgpu.api.TextureUsage;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.SurfaceConfigurationProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
+import org.webgpu.impl.util.BitPacker;
 import org.webgpu.impl.DeviceImpl;
 import org.webgpu.panama.WGPUSurfaceConfiguration;
 
@@ -40,8 +43,7 @@ public class SurfaceConfigurationProviderImpl implements SurfaceConfigurationPro
 
     @Override
     public Set<TextureUsage> usage(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'usage'");
+        return BitPacker.unpack(WGPUSurfaceConfiguration.usage(structPtr), TextureUsage.class);
     }
 
     @Override
@@ -56,8 +58,17 @@ public class SurfaceConfigurationProviderImpl implements SurfaceConfigurationPro
 
     @Override
     public TextureFormat[] viewFormats(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'viewFormats'");
+        long count = WGPUSurfaceConfiguration.viewFormatCount(structPtr);
+        TextureFormat[] result = new TextureFormat[Math.toIntExact(count)];
+        if (count == 0) {
+            return result;
+        }
+        MemorySegment values = WGPUSurfaceConfiguration.viewFormats(structPtr)
+                .reinterpret(Math.multiplyExact(count, Integer.BYTES));
+        for (int i = 0; i < result.length; i++) {
+            result[i] = TextureFormat.values()[values.getAtIndex(ValueLayout.JAVA_INT, i)];
+        }
+        return result;
     }
 
     @Override
@@ -67,8 +78,7 @@ public class SurfaceConfigurationProviderImpl implements SurfaceConfigurationPro
 
     @Override
     public PresentMode presentMode(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'presentMode'");
+        return PresentMode.values()[WGPUSurfaceConfiguration.presentMode(structPtr)];
     }
 
     @Override
@@ -83,8 +93,7 @@ public class SurfaceConfigurationProviderImpl implements SurfaceConfigurationPro
 
     @Override
     public void usage(MemorySegment structPtr, Set<TextureUsage> usage) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'usage'");
+        WGPUSurfaceConfiguration.usage(structPtr, BitPacker.pack(usage));
     }
 
     @Override
@@ -99,8 +108,17 @@ public class SurfaceConfigurationProviderImpl implements SurfaceConfigurationPro
 
     @Override
     public void viewFormats(MemorySegment structPtr, TextureFormat[] viewFormats) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'viewFormats'");
+        if (viewFormats == null || viewFormats.length == 0) {
+            WGPUSurfaceConfiguration.viewFormats(structPtr, MemorySegment.NULL);
+            WGPUSurfaceConfiguration.viewFormatCount(structPtr, 0);
+            return;
+        }
+        MemorySegment values = arena.allocate(ValueLayout.JAVA_INT, viewFormats.length);
+        for (int i = 0; i < viewFormats.length; i++) {
+            values.setAtIndex(ValueLayout.JAVA_INT, i, viewFormats[i].value());
+        }
+        WGPUSurfaceConfiguration.viewFormats(structPtr, values);
+        WGPUSurfaceConfiguration.viewFormatCount(structPtr, viewFormats.length);
     }
 
     @Override
@@ -116,14 +134,11 @@ public class SurfaceConfigurationProviderImpl implements SurfaceConfigurationPro
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for SurfaceConfiguration");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUSurfaceConfiguration.nextInChain(structPtr));
     }
-
 }

@@ -20,7 +20,7 @@ public final class DeviceImpl implements Device, WebGPUObjectImpl {
 
     private final MemorySegment memorySegment;
     private final AtomicBoolean destroyed = new AtomicBoolean(false);
-    private final Arena arena = Arena.ofAuto();
+    private final Arena arena = Arena.ofShared();
 
     public DeviceImpl(MemorySegment memorySegment) {
         this.memorySegment = memorySegment;
@@ -133,6 +133,7 @@ public final class DeviceImpl implements Device, WebGPUObjectImpl {
         if (!destroyed.compareAndExchange(false, true)) {
             webgpu_h.wgpuDeviceDestroy(this.memorySegment);
         }
+        this.arena.close();
     }
 
     @Override

@@ -10,12 +10,13 @@ import org.webgpu.api.Extensionable;
 import org.webgpu.api.PipelineLayout;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.ComputePipelineDescriptorProvider;
-import org.webgpu.panama.WGPUComputePipelineDescriptor;
-import org.webgpu.panama.WGPUComputeState;
+import org.webgpu.impl.util.ChainedStructMapper;
 
 import org.webgpu.impl.util.StructTools;
 import org.webgpu.impl.PipelineLayoutImpl;
 import org.webgpu.impl.util.StringViewMapper;
+import org.webgpu.panama.WGPUComputePipelineDescriptor;
+import org.webgpu.panama.WGPUComputeState;
 
 /**
  * ComputePipelineDescriptorProviderImpl
@@ -65,14 +66,12 @@ public class ComputePipelineDescriptorProviderImpl implements ComputePipelineDes
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for ComputePipelineDescriptor");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUComputePipelineDescriptor.nextInChain(structPtr));
     }
 
 }

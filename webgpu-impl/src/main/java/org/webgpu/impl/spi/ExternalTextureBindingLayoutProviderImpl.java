@@ -8,6 +8,8 @@ import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.Extensionable;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.ExternalTextureBindingLayoutProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
+import org.webgpu.panama.WGPUChainedStruct;
 import org.webgpu.panama.WGPUExternalTextureBindingLayout;
 
 /**
@@ -24,14 +26,12 @@ public class ExternalTextureBindingLayoutProviderImpl implements ExternalTexture
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for ExternalTextureBindingLayout");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUChainedStruct.next(WGPUExternalTextureBindingLayout.chain(structPtr)));
     }
 
 }

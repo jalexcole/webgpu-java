@@ -2,6 +2,9 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.lang.foreign.ValueLayout;
+import java.util.Arrays;
+import java.util.List;
 import java.util.Optional;
 
 import org.webgpu.api.ChainedStruct;
@@ -12,6 +15,12 @@ import org.webgpu.api.RenderPassColorAttachment;
 import org.webgpu.api.RenderPassDepthStencilAttachment;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.RenderPassDescriptorProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
+import org.webgpu.impl.util.StringViewMapper;
+import org.webgpu.panama.WGPUPassTimestampWrites;
+import org.webgpu.panama.WGPURenderPassDepthStencilAttachment;
+import org.webgpu.impl.util.StructTools;
+import org.webgpu.panama.WGPURenderPassColorAttachment;
 import org.webgpu.panama.WGPURenderPassDescriptor;
 
 /**
@@ -27,77 +36,102 @@ public class RenderPassDescriptorProviderImpl implements RenderPassDescriptorPro
 
     @Override
     public String label(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'label'");
+        return StringViewMapper.map(WGPURenderPassDescriptor.label(structPtr));
     }
 
     @Override
     public RenderPassColorAttachment[] colorAttachments(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colorAttachments'");
+        long count = WGPURenderPassDescriptor.colorAttachmentCount(structPtr);
+        MemorySegment data = WGPURenderPassDescriptor.colorAttachments(structPtr);
+        if (count == 0 || data.equals(MemorySegment.NULL)) return new RenderPassColorAttachment[0];
+        data = WGPURenderPassColorAttachment.reinterpret(data, count, arena, ignored -> { });
+        RenderPassColorAttachment[] result = new RenderPassColorAttachment[Math.toIntExact(count)];
+        for (int i = 0; i < result.length; i++) {
+            result[i] = StructTools.placeSegment(
+                    WGPURenderPassColorAttachment.asSlice(data, i), RenderPassColorAttachment.class);
+        }
+        return result;
     }
 
     @Override
     public RenderPassDepthStencilAttachment depthStencilAttachment(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthStencilAttachment'");
+        MemorySegment data = WGPURenderPassDescriptor.depthStencilAttachment(structPtr);
+        if (data.equals(MemorySegment.NULL)) return null;
+        data = WGPURenderPassDepthStencilAttachment.reinterpret(data, 1, arena, ignored -> { });
+        return StructTools.placeSegment(data, RenderPassDepthStencilAttachment.class);
     }
 
     @Override
     public QuerySet occlusionQuerySet(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'occlusionQuerySet'");
+        MemorySegment data = WGPURenderPassDescriptor.occlusionQuerySet(structPtr);
+        return data.equals(MemorySegment.NULL) ? null : new org.webgpu.impl.QuerySetImpl(data);
     }
 
     @Override
     public PassTimestampWrites timestampWrites(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'timestampWrites'");
+        MemorySegment data = WGPURenderPassDescriptor.timestampWrites(structPtr);
+        if (data.equals(MemorySegment.NULL)) return null;
+        data = WGPUPassTimestampWrites.reinterpret(data, 1, arena, ignored -> { });
+        return StructTools.placeSegment(data, PassTimestampWrites.class);
     }
 
     @Override
     public void label(MemorySegment structPtr, String label) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'label'");
+        WGPURenderPassDescriptor.label(structPtr, StringViewMapper.map(label, arena));
     }
 
     @Override
     public void colorAttachments(MemorySegment structPtr,
             RenderPassColorAttachment[] colorAttachments) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colorAttachments'");
+        if (colorAttachments == null || colorAttachments.length == 0) {
+            WGPURenderPassDescriptor.colorAttachments(structPtr, MemorySegment.NULL);
+            WGPURenderPassDescriptor.colorAttachmentCount(structPtr, 0);
+            return;
+        }
+        List<MemorySegment> attachments = Arrays.stream(colorAttachments).map(StructTools::fetchSegment).toList();
+
+        MemorySegment arrayPtr = WGPURenderPassColorAttachment.allocateArray(attachments.size(), arena);
+
+        for (int i = 0; i < attachments.size(); i++) {
+            MemorySegment src = StructTools.fetchSegment(colorAttachments[i]);
+            MemorySegment dest = WGPURenderPassColorAttachment.asSlice(arrayPtr, i);
+            MemorySegment.copy(
+                    src, 0, dest, 0,
+                    WGPURenderPassColorAttachment.layout().byteSize());
+        }
+
+        WGPURenderPassDescriptor.colorAttachments(structPtr, arrayPtr);
+        WGPURenderPassDescriptor.colorAttachmentCount(structPtr, attachments.size());
     }
 
     @Override
     public void depthStencilAttachment(MemorySegment structPtr,
             RenderPassDepthStencilAttachment depthStencilAttachment) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthStencilAttachment'");
+        WGPURenderPassDescriptor.depthStencilAttachment(structPtr,
+                depthStencilAttachment == null ? MemorySegment.NULL : StructTools.fetchSegment(depthStencilAttachment));
     }
 
     @Override
     public void occlusionQuerySet(MemorySegment structPtr, QuerySet occlusionQuerySet) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'occlusionQuerySet'");
+        WGPURenderPassDescriptor.occlusionQuerySet(structPtr,
+                occlusionQuerySet == null ? MemorySegment.NULL : ((org.webgpu.impl.QuerySetImpl) occlusionQuerySet).ptr());
     }
 
     @Override
     public void timestampWrites(MemorySegment structPtr, PassTimestampWrites timestampWrites) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'timestampWrites'");
+        WGPURenderPassDescriptor.timestampWrites(structPtr,
+                timestampWrites == null ? MemorySegment.NULL : StructTools.fetchSegment(timestampWrites));
     }
 
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for RenderPassDescriptor");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPURenderPassDescriptor.nextInChain(structPtr));
     }
 
 }

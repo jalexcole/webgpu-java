@@ -12,6 +12,7 @@ import org.webgpu.api.Extensionable;
 import org.webgpu.api.SType;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.AdapterInfoProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.util.StringViewMapper;
 import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPUAdapterInfo;
@@ -149,9 +150,8 @@ public class AdapterInfoProviderImpl implements AdapterInfoProvider {
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public Optional<ChainedStruct<? extends Extensionable>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUAdapterInfo.nextInChain(structPtr));
     }
 
 

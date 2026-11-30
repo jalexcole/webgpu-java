@@ -7,6 +7,8 @@ import org.webgpu.api.Origin3D;
 import org.webgpu.api.Texture;
 import org.webgpu.api.TextureAspect;
 import org.webgpu.api.spi.TexelCopyTextureInfoProvider;
+import org.webgpu.impl.TextureImpl;
+import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPUTexelCopyTextureInfo;
 
 /**
@@ -22,8 +24,8 @@ public class TexelCopyTextureInfoProviderImpl implements TexelCopyTextureInfoPro
 
     @Override
     public Texture texture(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'texture'");
+        MemorySegment texturePtr = WGPUTexelCopyTextureInfo.texture(structPtr);
+        return new TextureImpl(texturePtr);
     }
 
     @Override
@@ -33,20 +35,19 @@ public class TexelCopyTextureInfoProviderImpl implements TexelCopyTextureInfoPro
 
     @Override
     public Origin3D origin(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'origin'");
+        MemorySegment originPtr = WGPUTexelCopyTextureInfo.origin(structPtr);
+        return StructTools.placeSegment(originPtr, Origin3D.class);
     }
 
     @Override
     public TextureAspect aspect(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'aspect'");
+        return TextureAspect.values()[WGPUTexelCopyTextureInfo.aspect(structPtr)];
     }
 
     @Override
     public void texture(MemorySegment structPtr, Texture texture) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'texture'");
+        TextureImpl textureImpl = (TextureImpl) texture;
+        WGPUTexelCopyTextureInfo.texture(structPtr, textureImpl.ptr());
     }
 
     @Override
@@ -56,8 +57,7 @@ public class TexelCopyTextureInfoProviderImpl implements TexelCopyTextureInfoPro
 
     @Override
     public void origin(MemorySegment structPtr, Origin3D origin) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'origin'");
+        WGPUTexelCopyTextureInfo.origin(structPtr, StructTools.fetchSegment(origin));
     }
 
     @Override

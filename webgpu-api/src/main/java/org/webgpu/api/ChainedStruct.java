@@ -1,9 +1,8 @@
 package org.webgpu.api;
 
 import java.util.Optional;
-import org.webgpu.api.WGPUStruct;
 
-public final class ChainedStruct<T extends Extensionable & WGPUStruct> {
+public final class ChainedStruct<T extends Extensionable> {
     private final SType sType;
     private final T struct;
 

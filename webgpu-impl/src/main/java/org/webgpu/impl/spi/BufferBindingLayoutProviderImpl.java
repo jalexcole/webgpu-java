@@ -9,6 +9,7 @@ import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.Extensionable;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.BufferBindingLayoutProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.panama.WGPUBufferBindingLayout;
 
 public class BufferBindingLayoutProviderImpl implements BufferBindingLayoutProvider {
@@ -54,12 +55,11 @@ public class BufferBindingLayoutProviderImpl implements BufferBindingLayoutProvi
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
         // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for BufferBindingLayout");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUBufferBindingLayout.nextInChain(structPtr));
     }
 }

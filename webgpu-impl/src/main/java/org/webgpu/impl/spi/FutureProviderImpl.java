@@ -4,13 +4,14 @@ import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 
 import org.webgpu.api.Future;
-import org.webgpu.api.spi.FutureWaitInfoProvider;
+import org.webgpu.api.spi.FutureProvider;
+import org.webgpu.panama.WGPUFuture;
 import org.webgpu.panama.WGPUFuture;
 
 /**
  * FutureProviderImpl
  */
-public class FutureProviderImpl implements FutureWaitInfoProvider {
+public class FutureProviderImpl implements FutureProvider {
 
     private final Arena arena = Arena.ofAuto();
 
@@ -20,27 +21,14 @@ public class FutureProviderImpl implements FutureWaitInfoProvider {
     }
 
     @Override
-    public Future future(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'future'");
+    public long id(MemorySegment structPtr) {
+        return WGPUFuture.id(structPtr);
     }
 
     @Override
-    public boolean completed(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'completed'");
+    public void id(MemorySegment structPtr, long id) {
+        WGPUFuture.id(structPtr, id);
     }
 
-    @Override
-    public void future(MemorySegment structPtr, Future future) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'future'");
-    }
-
-    @Override
-    public void completed(MemorySegment structPtr, boolean completed) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'completed'");
-    }
-
+    
 }

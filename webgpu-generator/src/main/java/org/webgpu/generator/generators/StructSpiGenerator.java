@@ -118,11 +118,11 @@ public class StructSpiGenerator {
         TypeName wgpuStruct = ClassName.get(packageName, "WGPUStruct");
         TypeName chainedStructType = ParameterizedTypeName.get(
                 ClassName.get(packageName, "ChainedStruct"),
-                TypeVariableName.get("T"));
+                TypeVariableName.get("?"));
         MethodSpec getChainedStruct = MethodSpec.methodBuilder("getChainedStruct")
                 .addModifiers(Modifier.PUBLIC, Modifier.ABSTRACT)
                 .addParameter(ParameterSpec.builder(MemorySegment.class, "structPtr").build())
-                .addTypeVariable(TypeVariableName.get("T", extensibleType, wgpuStruct))
+                // .addTypeVariable(TypeVariableName.get("T", extensibleType, wgpuStruct))
                 .returns(
                         ParameterizedTypeName.get(ClassName.get(Optional.class),
                                 chainedStructType))

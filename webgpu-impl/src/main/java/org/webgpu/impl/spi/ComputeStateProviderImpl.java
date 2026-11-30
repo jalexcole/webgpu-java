@@ -11,11 +11,12 @@ import org.webgpu.api.Extensionable;
 import org.webgpu.api.ShaderModule;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.ComputeStateProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.ShaderModuleImpl;
 import org.webgpu.impl.util.StringViewMapper;
 import org.webgpu.impl.util.StructTools;
-import org.webgpu.panama.WGPUConstantEntry;
 import org.webgpu.panama.WGPUComputeState;
+import org.webgpu.panama.WGPUConstantEntry;
 
 /**
  * ComputeStateProviderImpl
@@ -98,14 +99,12 @@ public class ComputeStateProviderImpl implements ComputeStateProvider {
     @Override
     public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
             ChainedStruct<T> chainedStruct) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'addChainedStruct'");
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for ComputeState");
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUComputeState.nextInChain(structPtr));
     }
 
 }

@@ -10,6 +10,7 @@ import org.webgpu.api.Extensionable;
 import org.webgpu.api.SType;
 import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.CommandEncoderDescriptorProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.util.StringViewMapper;
 import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPUChainedStruct;
@@ -49,8 +50,7 @@ public class CommandEncoderDescriptorProviderImpl implements CommandEncoderDescr
     }
 
     @Override
-    public <T extends Extensionable & WGPUStruct> Optional<ChainedStruct<T>> getChainedStruct(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'getChainedStruct'");
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUCommandEncoderDescriptor.nextInChain(structPtr));
     }
 }
