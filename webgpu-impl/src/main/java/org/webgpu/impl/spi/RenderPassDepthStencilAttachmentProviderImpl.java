@@ -2,11 +2,17 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
+import org.webgpu.api.ChainedStruct;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.LoadOp;
 import org.webgpu.api.StoreOp;
 import org.webgpu.api.TextureView;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.RenderPassDepthStencilAttachmentProvider;
+import org.webgpu.impl.TextureViewImpl;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.panama.WGPURenderPassDepthStencilAttachment;
 
 /**
@@ -22,110 +28,103 @@ public class RenderPassDepthStencilAttachmentProviderImpl implements RenderPassD
 
     @Override
     public TextureView view(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'view'");
+        return new TextureViewImpl(WGPURenderPassDepthStencilAttachment.view(structPtr));
     }
 
     @Override
     public LoadOp depthLoadOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthLoadOp'");
+        return LoadOp.values()[WGPURenderPassDepthStencilAttachment.depthLoadOp(structPtr)];
     }
 
     @Override
     public StoreOp depthStoreOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthStoreOp'");
+        return StoreOp.values()[WGPURenderPassDepthStencilAttachment.depthStoreOp(structPtr)];
     }
 
     @Override
     public float depthClearValue(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthClearValue'");
+        return WGPURenderPassDepthStencilAttachment.depthClearValue(structPtr);
     }
 
     @Override
     public boolean depthReadOnly(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthReadOnly'");
+        return WGPURenderPassDepthStencilAttachment.depthReadOnly(structPtr) != 0;
     }
 
     @Override
     public LoadOp stencilLoadOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'stencilLoadOp'");
+        return LoadOp.values()[WGPURenderPassDepthStencilAttachment.stencilLoadOp(structPtr)];
     }
 
     @Override
     public StoreOp stencilStoreOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'stencilStoreOp'");
+        return StoreOp.values()[WGPURenderPassDepthStencilAttachment.stencilStoreOp(structPtr)];
     }
 
     @Override
     public int stencilClearValue(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'stencilClearValue'");
+        return WGPURenderPassDepthStencilAttachment.stencilClearValue(structPtr);
     }
 
     @Override
     public boolean stencilReadOnly(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'stencilReadOnly'");
+        return WGPURenderPassDepthStencilAttachment.stencilReadOnly(structPtr) != 0;
     }
 
     @Override
     public void view(MemorySegment structPtr, TextureView view) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'view'");
+        WGPURenderPassDepthStencilAttachment.view(structPtr, ((TextureViewImpl) view).ptr());
     }
 
     @Override
     public void depthLoadOp(MemorySegment structPtr, LoadOp depthLoadOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthLoadOp'");
+        WGPURenderPassDepthStencilAttachment.depthLoadOp(structPtr, depthLoadOp.value());
     }
 
     @Override
     public void depthStoreOp(MemorySegment structPtr, StoreOp depthStoreOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthStoreOp'");
+        WGPURenderPassDepthStencilAttachment.depthStoreOp(structPtr, depthStoreOp.value());
     }
 
     @Override
     public void depthClearValue(MemorySegment structPtr, float depthClearValue) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthClearValue'");
+        WGPURenderPassDepthStencilAttachment.depthClearValue(structPtr, depthClearValue);
     }
 
     @Override
     public void depthReadOnly(MemorySegment structPtr, boolean depthReadOnly) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthReadOnly'");
+        WGPURenderPassDepthStencilAttachment.depthReadOnly(structPtr, depthReadOnly ? 1 : 0);
     }
 
     @Override
     public void stencilLoadOp(MemorySegment structPtr, LoadOp stencilLoadOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'stencilLoadOp'");
+        WGPURenderPassDepthStencilAttachment.stencilLoadOp(structPtr, stencilLoadOp.value());
     }
 
     @Override
     public void stencilStoreOp(MemorySegment structPtr, StoreOp stencilStoreOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'stencilStoreOp'");
+        WGPURenderPassDepthStencilAttachment.stencilStoreOp(structPtr, stencilStoreOp.value());
     }
 
     @Override
     public void stencilClearValue(MemorySegment structPtr, int stencilClearValue) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'stencilClearValue'");
+        WGPURenderPassDepthStencilAttachment.stencilClearValue(structPtr, stencilClearValue);
     }
 
     @Override
     public void stencilReadOnly(MemorySegment structPtr, boolean stencilReadOnly) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'stencilReadOnly'");
+        WGPURenderPassDepthStencilAttachment.stencilReadOnly(structPtr, stencilReadOnly ? 1 : 0);
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for RenderPassDepthStencilAttachment");
+    }
+
+    @Override
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPURenderPassDepthStencilAttachment.nextInChain(structPtr));
     }
 
 }

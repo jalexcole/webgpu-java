@@ -26,12 +26,12 @@ public final class BufferImpl implements Buffer, WebGPUObjectImpl {
 
     @Override
     public MemorySegment getMappedRange(long offset, long size) {
-        return webgpu_h.wgpuBufferGetMappedRange(this.memorySegment, offset, size);
+        return webgpu_h.wgpuBufferGetMappedRange(this.memorySegment, offset, size).reinterpret(size);
     }
 
     @Override
     public MemorySegment getConstMappedRange(long offset, long size) {
-        return webgpu_h.wgpuBufferGetConstMappedRange(this.memorySegment, offset, size);
+        return webgpu_h.wgpuBufferGetConstMappedRange(this.memorySegment, offset, size).reinterpret(size);
     }
 
     @Override

@@ -3,9 +3,14 @@ package org.webgpu.impl.spi;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
+import java.util.Optional;
 
+import org.webgpu.api.ChainedStruct;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.TextureFormat;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.RenderBundleEncoderDescriptorProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.util.StringViewMapper;
 import org.webgpu.panama.WGPURenderBundleEncoderDescriptor;
 import org.webgpu.panama.webgpu_h;
@@ -28,8 +33,15 @@ public class RenderBundleEncoderDescriptorProviderImpl implements RenderBundleEn
 
     @Override
     public TextureFormat[] colorFormats(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'colorFormats'");
+        long count = WGPURenderBundleEncoderDescriptor.colorFormatCount(structPtr);
+        TextureFormat[] result = new TextureFormat[Math.toIntExact(count)];
+        if (count == 0) return result;
+        MemorySegment values = WGPURenderBundleEncoderDescriptor.colorFormats(structPtr)
+                .reinterpret(Math.multiplyExact(count, Integer.BYTES));
+        for (int i = 0; i < result.length; i++) {
+            result[i] = TextureFormat.values()[values.getAtIndex(ValueLayout.JAVA_INT, i)];
+        }
+        return result;
     }
 
     @Override
@@ -94,6 +106,17 @@ public class RenderBundleEncoderDescriptorProviderImpl implements RenderBundleEn
     public void stencilReadOnly(MemorySegment structPtr, boolean stencilReadOnly) {
         WGPURenderBundleEncoderDescriptor.stencilReadOnly(structPtr,
                 stencilReadOnly ? webgpu_h.WGPU_TRUE() : webgpu_h.WGPU_FALSE());
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for RenderBundleEncoderDescriptor");
+    }
+
+    @Override
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPURenderBundleEncoderDescriptor.nextInChain(structPtr));
     }
 
 }

@@ -10,9 +10,11 @@ import org.webgpu.api.exceptions.WGPUException;
 @NullMarked
 public class BitPacker {
 
-    @SuppressWarnings("null")
+    
     public static <T extends Enum<T> & WGPUBitflag> long pack(final Set<T> enums) {
-
+        if (enums == null) {
+            throw new WGPUException("Unable to pack due to null set");
+        }
         return enums.stream().mapToLong(WGPUBitflag::value).sum();
 
     }
@@ -35,5 +37,9 @@ public class BitPacker {
         }
 
         return result;
+    }
+
+    private BitPacker() {
+        /* This utility class should not be instantiated */
     }
 }

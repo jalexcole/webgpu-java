@@ -5,6 +5,7 @@ import java.lang.foreign.MemorySegment;
 
 import org.webgpu.api.Future;
 import org.webgpu.api.spi.FutureWaitInfoProvider;
+import org.webgpu.impl.util.StructTools;
 import org.webgpu.panama.WGPUFutureWaitInfo;
 
 /**
@@ -20,26 +21,22 @@ public class FutureWaitInfoProviderImpl implements FutureWaitInfoProvider {
 
     @Override
     public Future future(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'future'");
+        return StructTools.placeSegment(WGPUFutureWaitInfo.future(structPtr), Future.class);
     }
 
     @Override
     public boolean completed(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'completed'");
+        return WGPUFutureWaitInfo.completed(structPtr) != 0;
     }
 
     @Override
     public void future(MemorySegment structPtr, Future future) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'future'");
+        WGPUFutureWaitInfo.future(structPtr, StructTools.fetchSegment(future));
     }
 
     @Override
     public void completed(MemorySegment structPtr, boolean completed) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'completed'");
+        WGPUFutureWaitInfo.completed(structPtr, completed ? 1 : 0);
     }
 
 }

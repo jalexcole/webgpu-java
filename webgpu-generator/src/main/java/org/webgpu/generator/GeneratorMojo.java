@@ -26,7 +26,7 @@ import com.palantir.javapoet.TypeSpec;
 import tools.jackson.databind.ObjectMapper;
 import tools.jackson.dataformat.yaml.YAMLFactory;
 
-@Mojo(name = "generate", defaultPhase = LifecyclePhase.GENERATE_SOURCES, threadSafe = true)
+@Mojo(name = "generate", defaultPhase = LifecyclePhase.GENERATE_SOURCES, threadSafe = false)
 public class GeneratorMojo extends AbstractMojo {
     
     @Parameter(name = "packageName", property = "package", required = true)

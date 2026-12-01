@@ -3,13 +3,18 @@ package org.webgpu.impl.spi;
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
 import java.lang.foreign.ValueLayout;
+import java.util.Optional;
 import java.util.Set;
 
+import org.webgpu.api.ChainedStruct;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.Extent3D;
 import org.webgpu.api.TextureDimension;
 import org.webgpu.api.TextureFormat;
 import org.webgpu.api.TextureUsage;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.TextureDescriptorProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.impl.util.BitPacker;
 import org.webgpu.impl.util.StringViewMapper;
 import org.webgpu.impl.util.StructTools;
@@ -67,8 +72,17 @@ public class TextureDescriptorProviderImpl implements TextureDescriptorProvider 
 
     @Override
     public TextureFormat[] viewFormats(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'viewFormats'");
+        long count = WGPUTextureDescriptor.viewFormatCount(structPtr);
+        TextureFormat[] result = new TextureFormat[Math.toIntExact(count)];
+        if (count == 0) {
+            return result;
+        }
+        MemorySegment values = WGPUTextureDescriptor.viewFormats(structPtr)
+                .reinterpret(Math.multiplyExact(count, Integer.BYTES));
+        for (int i = 0; i < result.length; i++) {
+            result[i] = TextureFormat.values()[values.getAtIndex(ValueLayout.JAVA_INT, i)];
+        }
+        return result;
     }
 
     @Override
@@ -124,6 +138,17 @@ public class TextureDescriptorProviderImpl implements TextureDescriptorProvider 
         }
         WGPUTextureDescriptor.viewFormats(structPtr, viewFormatsPtr);
         WGPUTextureDescriptor.viewFormatCount(structPtr, viewFormats.length);
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for TextureDescriptor");
+    }
+
+    @Override
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUTextureDescriptor.nextInChain(structPtr));
     }
 
 }

@@ -25,8 +25,25 @@
     "java.test.output": "both",
     "java.test.log.level": "verbose",
     "cSpell.words": [
+        "antrun",
+        "bitflag",
+        "codehaus",
+        "Extensionable",
+        "Immediates",
+        "jextract",
+        "jspecify",
+        "msvc",
+        "Multisample",
+        "SPIRV",
+        "spotbugs",
+        "Texel",
+        "usetimestamp",
         "webgpu",
-        "wgpu"
+        "wgpu",
+        "WGSL",
+        "Workgroups"
     ],
-    "java.compile.nullAnalysis.mode": "automatic",
+    "java.compile.nullAnalysis.mode": "disabled",
+    "java.jdt.ls.vmargs": "-XX:+UseZGC -XX:GCTimeRatio=4 -XX:AdaptiveSizePolicyWeight=90 -Dsun.zip.disableMemoryMapping=true -Xmx8G -Xms100m -Xlog:disable -XX:+UseStringDeduplication",
+    "java.format.settings.url": "eclipse-formatter.xml",
 }

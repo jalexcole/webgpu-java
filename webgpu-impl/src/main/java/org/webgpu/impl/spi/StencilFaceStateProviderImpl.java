@@ -21,50 +21,42 @@ public class StencilFaceStateProviderImpl implements StencilFaceStateProvider {
 
     @Override
     public CompareFunction compare(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'compare'");
+        return CompareFunction.values()[WGPUStencilFaceState.compare(structPtr)];
     }
 
     @Override
     public StencilOperation failOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'failOp'");
+        return StencilOperation.values()[WGPUStencilFaceState.failOp(structPtr)];
     }
 
     @Override
     public StencilOperation depthFailOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthFailOp'");
+        return StencilOperation.values()[WGPUStencilFaceState.depthFailOp(structPtr)];
     }
 
     @Override
     public StencilOperation passOp(MemorySegment structPtr) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'passOp'");
+        return StencilOperation.values()[WGPUStencilFaceState.passOp(structPtr)];
     }
 
     @Override
     public void compare(MemorySegment structPtr, CompareFunction compare) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'compare'");
+        WGPUStencilFaceState.compare(structPtr, compare.value());
     }
 
     @Override
     public void failOp(MemorySegment structPtr, StencilOperation failOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'failOp'");
+        WGPUStencilFaceState.failOp(structPtr, failOp.value());
     }
 
     @Override
     public void depthFailOp(MemorySegment structPtr, StencilOperation depthFailOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'depthFailOp'");
+        WGPUStencilFaceState.depthFailOp(structPtr, depthFailOp.value());
     }
 
     @Override
     public void passOp(MemorySegment structPtr, StencilOperation passOp) {
-        // TODO Auto-generated method stub
-        throw new UnsupportedOperationException("Unimplemented method 'passOp'");
+        WGPUStencilFaceState.passOp(structPtr, passOp.value());
     }
 
 }

@@ -2,9 +2,14 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
+import org.webgpu.api.ChainedStruct;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.SamplerBindingType;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.SamplerBindingLayoutProvider;
+import org.webgpu.impl.util.ChainedStructMapper;
 import org.webgpu.panama.WGPUSamplerBindingLayout;
 
 /**
@@ -27,6 +32,18 @@ public class SamplerBindingLayoutProviderImpl implements SamplerBindingLayoutPro
     @Override
     public void type(MemorySegment structPtr, SamplerBindingType type) {
         WGPUSamplerBindingLayout.type(structPtr, type.value());
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for SamplerBindingLayout");
+    }
+
+    @Override
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUSamplerBindingLayout.nextInChain(structPtr));
     }
 
 }

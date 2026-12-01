@@ -2,16 +2,21 @@ package org.webgpu.impl.spi;
 
 import java.lang.foreign.Arena;
 import java.lang.foreign.MemorySegment;
+import java.util.Optional;
 
+import org.webgpu.api.ChainedStruct;
 import org.webgpu.api.ComputeState;
+import org.webgpu.api.Extensionable;
 import org.webgpu.api.PipelineLayout;
+import org.webgpu.api.WGPUStruct;
 import org.webgpu.api.spi.ComputePipelineDescriptorProvider;
-import org.webgpu.panama.WGPUComputePipelineDescriptor;
-import org.webgpu.panama.WGPUComputeState;
+import org.webgpu.impl.util.ChainedStructMapper;
 
 import org.webgpu.impl.util.StructTools;
 import org.webgpu.impl.PipelineLayoutImpl;
 import org.webgpu.impl.util.StringViewMapper;
+import org.webgpu.panama.WGPUComputePipelineDescriptor;
+import org.webgpu.panama.WGPUComputeState;
 
 /**
  * ComputePipelineDescriptorProviderImpl
@@ -56,6 +61,17 @@ public class ComputePipelineDescriptorProviderImpl implements ComputePipelineDes
     public void compute(MemorySegment structPtr, ComputeState compute) {
         var seg = StructTools.fetchSegment(compute);
         WGPUComputePipelineDescriptor.compute(structPtr, seg);
+    }
+
+    @Override
+    public <T extends Extensionable & WGPUStruct> void addChainedStruct(MemorySegment structPtr,
+            ChainedStruct<T> chainedStruct) {
+        throw new UnsupportedOperationException("addChainedStruct is not implemented for ComputePipelineDescriptor");
+    }
+
+    @Override
+    public  Optional<ChainedStruct<?>> getChainedStruct(MemorySegment structPtr) {
+        return ChainedStructMapper.map(WGPUComputePipelineDescriptor.nextInChain(structPtr));
     }
 
 }
